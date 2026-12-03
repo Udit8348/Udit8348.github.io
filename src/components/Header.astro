@@ -5,6 +5,7 @@ const path = Astro.url.pathname;
   <a class="site-name" href="/">Udit</a>
   <nav aria-label="Main navigation">
     <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
-    <a href="/projects/" aria-current={path.startsWith('/projects/') ? 'page' : undefined}>Projects</a>
+    <a href="/projects/" aria-current={path === '/projects' || path.startsWith('/projects/') ? 'page' : undefined}>Projects</a>
+    <a href="/blog/" aria-current={path === '/blog' || path.startsWith('/blog/') ? 'page' : undefined}>Blog</a>
   </nav>
 </header>

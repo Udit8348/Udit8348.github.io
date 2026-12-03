@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id)
+);
+---
+<BaseLayout title="Blog" description="Notes and updates by Udit.">
+  <h1>Blog</h1>
+  <ul class="blog-list">
+    {posts.map(({ id, data }) => (
+      <li>
+        <time datetime={data.date.toISOString()}>{data.date.toISOString().slice(0, 10)}</time>
+        <a href={`/blog/${id}/`}>{data.title}</a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
