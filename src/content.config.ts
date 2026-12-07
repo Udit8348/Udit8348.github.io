@@ -23,3 +23,6 @@ const blog = defineCollection({
 });
 
 export const collections = { projects, blog };
+
+// Recent posts limit on the homepage (Blog Posts section only)
+export const HOME_RECENT_POST_LIMIT = 5;

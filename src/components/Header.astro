@@ -1,17 +1,9 @@
 ---
-const [, section] = Astro.url.pathname.split('/');
 ---
 <header class="site-header">
-  {section ? (
-    <>
-      <a class="site-name" href="/">Udit</a>
-      {section === 'blog' && (
-        <nav aria-label="Main navigation">
-          <a href="/projects/">Projects</a>
-        </nav>
-      )}
-    </>
+  {Astro.url.pathname === '/' ? (
+    <span class="site-name">Udit</span>
   ) : (
-    <h1>Udit Subramanya</h1>
+    <a class="site-name" href="/">Udit</a>
   )}
 </header>

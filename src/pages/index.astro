@@ -1,6 +1,7 @@
 ---
 import BlogList from '../components/BlogList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { HOME_RECENT_POST_LIMIT } from '../content.config';
 
 const documents = [
   ['nsight-bitonic-sort.pdf', 'Nsight Bitonic Sort'],
@@ -10,14 +11,15 @@ const documents = [
 ];
 ---
 <BaseLayout title="Home" description="Documents and blog posts by Udit Subramanya.">
+  <section aria-labelledby="blog-posts-heading">
+    <h2 id="blog-posts-heading">Blog Posts</h2>
+    <BlogList limit={HOME_RECENT_POST_LIMIT} />
+    <p><a href="/blog/">View all posts</a></p>
+  </section>
   <section aria-labelledby="documents-heading">
     <h2 id="documents-heading">Documents</h2>
     <ul class="document-list">
       {documents.map(([filename, label]) => <li><a href={`/pdfs/${filename}`}>{label} <span class="file-type">PDF</span></a></li>)}
     </ul>
-  </section>
-  <section aria-labelledby="blogs-heading">
-    <h2 id="blogs-heading">Blogs</h2>
-    <BlogList />
   </section>
 </BaseLayout>
