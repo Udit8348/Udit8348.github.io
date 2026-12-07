@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props { showDates?: boolean; }
+const { showDates = false } = Astro.props;
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id)
+);
+---
+<ul class="blog-list">
+  {posts.map(({ id, data }) => (
+    <li>
+      {showDates && <time datetime={data.date.toISOString()}>{data.date.toISOString().slice(0, 10)}</time>}
+      <a href={`/blog/${id}/`}>{data.title}</a>
+    </li>
+  ))}
+</ul>

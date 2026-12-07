@@ -1,11 +1,17 @@
 ---
-const path = Astro.url.pathname;
+const [, section] = Astro.url.pathname.split('/');
 ---
 <header class="site-header">
-  <a class="site-name" href="/">Udit</a>
-  <nav aria-label="Main navigation">
-    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
-    <a href="/projects/" aria-current={path === '/projects' || path.startsWith('/projects/') ? 'page' : undefined}>Projects</a>
-    <a href="/blog/" aria-current={path === '/blog' || path.startsWith('/blog/') ? 'page' : undefined}>Blog</a>
-  </nav>
+  {section ? (
+    <>
+      <a class="site-name" href="/">Udit</a>
+      {section === 'blog' && (
+        <nav aria-label="Main navigation">
+          <a href="/projects/">Projects</a>
+        </nav>
+      )}
+    </>
+  ) : (
+    <h1>Udit Subramanya</h1>
+  )}
 </header>
