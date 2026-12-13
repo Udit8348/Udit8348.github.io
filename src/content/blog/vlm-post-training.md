@@ -1,5 +1,5 @@
 ---
-title: "Methology: VLM Post Training"
+title: "Methodology: VLM Post Training"
 date: 2026-12-03
 ---
 
