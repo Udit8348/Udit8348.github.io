@@ -1,25 +1,81 @@
 ---
-import BlogList from '../components/BlogList.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { HOME_RECENT_POST_LIMIT } from '../content.config';
-
-const documents = [
-  ['nsight-bitonic-sort.pdf', 'Nsight Bitonic Sort'],
-  ['oscar25-vortex-apptainer.pdf', 'OSCAR25 Vortex Apptainer'],
-  ['overthinking-reasoning-llm-dos.pdf', 'Overthinking Reasoning LLM DoS'],
-  ['pura23-bf16.pdf', 'PURA23 BF16'],
-];
+const user = 'user';
+const home = 'home';
 ---
-<BaseLayout title="Home" description="Documents and blog posts by Udit Subramanya.">
-  <section aria-labelledby="blog-posts-heading">
-    <h2 id="blog-posts-heading">Blog Posts</h2>
-    <BlogList limit={HOME_RECENT_POST_LIMIT} />
-    <p><a href="/blog/">View all posts</a></p>
-  </section>
-  <section aria-labelledby="documents-heading">
-    <h2 id="documents-heading">Documents</h2>
-    <ul class="document-list">
-      {documents.map(([filename, label]) => <li><a href={`/pdfs/${filename}`}>{label} <span class="file-type">PDF</span></a></li>)}
-    </ul>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Personal website of Udit Subramanya." />
+    <title>udit.sh</title>
+    <link rel="preload" href="/fonts/iosevka-light.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  </head>
+  <body>
+    <main><strong>{user}@{home}:$</strong> <span class="command">udit.sh</span></main>
+  </body>
+</html>
+
+<style>
+  /* Latin-1 and U+2593 subset of the upstream Iosevka Light 34.10.0 webfont. */
+  @font-face {
+    font-family: Iosevka;
+    src: url('/fonts/iosevka-light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+  }
+
+  body {
+    margin: 0;
+    background: #0c0c0c;
+    color: #89ff69;
+    color-scheme: dark;
+    font: 300 1rem / 1.5 Iosevka, monospace;
+  }
+
+  main {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  @supports (min-height: 100dvh) {
+    main {
+      min-height: 100dvh;
+    }
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  .command {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  .command::after {
+    content: '▓' / '';
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    main {
+      padding: 7rem 10rem;
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .command::after {
+      animation: none;
+    }
+  }
+</style>
